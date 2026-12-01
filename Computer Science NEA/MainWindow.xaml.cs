@@ -33,7 +33,8 @@ namespace Computer_Science_NEA
         public MainWindow()
         {
             InitializeComponent();
-           
+            Song_List = DB.LoadSongs();
+            Song_Combo_Box.ItemsSource = Song_List;
         }
 
         private void Pause_Button_Click(object sender, RoutedEventArgs e)//Pauses a potential Output_Device
