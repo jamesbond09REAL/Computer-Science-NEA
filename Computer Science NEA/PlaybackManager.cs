@@ -17,39 +17,39 @@ using System.Windows.Shapes;
 
 namespace Computer_Science_NEA
 {
-    public class Song
+    public class Song //song class
     {
-        public int id { get; set; } 
+        public int id { get; set; } //Id of the song provided from the database 
        
-        public string Name { get; set; } = "";
-        public string Album { get; set; } = "";
-        public int Era {  get; set; }
-        public string[] Genres { get; private set; } = new string[3];
-        public string Primary_Artist { get; set; } = "";
-        public string Path { get; set; } = "";
-        public string Thumbnail_Path { get; set; } = "";
-        public override string ToString() => $"{id} {Name} {Primary_Artist}";
+        public string Name { get; set; } = "*EMPTY*"; //name of song
+        public string Album { get; set; } = "*EMPTY*"; //name of album
+        public int Era {  get; set; } //era of song
+        public string[] Genres { get; private set; } = new string[3]; //genres of the song
+        public string Primary_Artist { get; set; } = "*EMPTY*"; //artist of the song
+        public string Path { get; set; } = "*EMPTY*"; //path of the song
+        public string Thumbnail_Path { get; set; } = "*EMPTY*"; //thumbnail of the song
+        public override string ToString() => $"{id} {Name} {Primary_Artist}"; //provides information about the song when an instance is read.
         
         
 
     }
     public class Playback
     {
-        WasapiPlayer Output_Device;
+        public WasapiPlayer Output_Device;
         AudioFileReader Audio_File;
         List<string> datastring = new List<string>();
-        public List<string> Get_Playback_Details(Song song)
+        public List<string> Get_Playback_Details(Song song)//method to return a list with detils of the song
         {
             
-            if ((Output_Device?.PlaybackState == PlaybackState.Playing) || (Output_Device?.PlaybackState == PlaybackState.Paused))
+            if ((Output_Device?.PlaybackState == PlaybackState.Playing) || (Output_Device?.PlaybackState == PlaybackState.Paused))//makes sure new data cannot be returned if the player is already playing
             {
-                return datastring;
+                return datastring; //returns the existing data if its already present
             }
             else
             {
                 datastring.Clear();
                 datastring.Add(song.Name);
-                datastring.Add(song.Primary_Artist);
+                datastring.Add(song.Primary_Artist); //gets new data and returns it if a new song can be played
                 return datastring;
             }
             
